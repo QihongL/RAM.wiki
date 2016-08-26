@@ -11,4 +11,4 @@ I still need to add
 
 <br>
 ### other 
-PS: Here's a [link to a related project] (https://github.com/QihongL/mathCognition_RAM): I am trying to use the RAM model to do some counting related task! 
+PS: Here's a [link to a related project] (https://github.com/QihongL/mathCognition_RAM): I am trying to use the RAM model to do some counting related tasks! 
