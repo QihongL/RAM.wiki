@@ -4,6 +4,9 @@ Existing documentation is listed on the right, under "Pages" --->
 
 
 I still need to add 
-* parameter description (done)
-* some simulation results 
-* important things that we did to make the model work (and their effect)
+1. parameter description (done)
+2. some simulation results 
+3. important things that we did to make the model work (and their effect)
+
+
+Here's a [link] (https://github.com/QihongL/mathCognition_RAM) to a related project: I am trying to use the RAM model to do some counting related task! 
