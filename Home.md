@@ -9,4 +9,4 @@ I still need to add
 3. important things that we did to make the model work (and their effect)
 
 
-Here's a [link] (https://github.com/QihongL/mathCognition_RAM) to a related project: I am trying to use the RAM model to do some counting related task! 
+Here's a [link to a related project] (https://github.com/QihongL/mathCognition_RAM): I am trying to use the RAM model to do some counting related task! 
