@@ -1,79 +1,36 @@
-Welcome to the RAM wiki!
-
-ram_recur.py 
-
-### general parameters
-`load_path`:(str) the path to saved models
-
-`eval_only`: (bool) test an existing model if `eval_only == true`
-
-`draw`: (bool) do visualization 
-
-`animate`: (bool) visualize the glimpses, glimpse trajectory, and the digits
-
-### condition parameters
-`translateMnist`: (bool) translate the raw training images on the fly
-
-`eyeCentered`: (bool) use eye centered system (under development, just fixed max-min thresholding, haven't tested)
-
-`preTraining`: (bool) pre-train the model to reconstruct the raw image (under development, currently not tunning the looks 
-with the reconstruction loss. Also, good reconstruction might require deconvolution.)
-`preTraining_epoch`: (int) number of pre-training epochs 
-
-`drawReconsturction`:(int) visualization that compares the true image versus the reconstructed image 
+# Welcome to the RAM wiki! 
 
 
-### parameters for the data 
-`MNIST_SIZE`: (int) the side length of the training image (the image doesn't have to be MNIST, by the way)
+## Intro to RAM
 
-`translated_img_size`: (int) the side length of the image after translation (probably should be bigger than `MNIST_SIZE`)
+This is an implementation of the RAM (recurrent attention model) model [1], and it is a debugged version of [2]. Instead of using all pixels of the image, this model extracts a local glimpse of the entire image at each time step, and integrate information over time to form a complete representation. Once the model learned where to look, it is more robust against the influence of translation than standard ConvNet, demonstrated by [1].
 
-`img_size`: (int) actual image side length used when executing the program. You shouldn't need to set this parameter. The code should automatically figure it out based on the `translateMnist` parameter 
+## Some results
 
-`n_classes`: (int) number of classes for the training data set (e.g. it is 10 for MNIST)
+The `ram_recur.py` implements the RAM. For the 60 X 60 translated MNIST,  it can get 90% accuracy in 2 hours, with a somewhat arbitary choice of parameters. Here're the reward and cost over time: 
 
-### learning related parameters 
-`initLr`:(float) the initial learning rate 
-
-`lrDecayRate`: (float, from 0 to 1) the decay factor for the learning rate, exponential decay is used 
-
-`lrDecayFreq`: (int) the frequency (in terms of training epoch) for the learning rate decay
-
-`momentumValue`: (float, from 0 to 1) the momentum value for the gradient decent step 
-
-`batch_size`:(int) just the batch size...
+<img src="https://github.com/QihongL/RAM/blob/master/demo/rwd_tMnist.png" width="200">
+<img src="https://github.com/QihongL/RAM/blob/master/demo/cost_tMnist.png" width="200">
 
 
-# model parameters
-`depth`: (int) number of "zooms" or granularities
+To run the code, simply type `python ram_recur.py` (say, in the terminal). It should works if the directory structure is correctly specified. 
 
-`sensorBandwidth`: (int) the side length for the smallest zoom (finest granularity)
+If you found any error in the code, please let us know. Thanks! 
 
-`minRadius`: (int) the radius for the smallest zoom. It will be automatically figured out by the code 
+## Prerequisites
 
-`channels`: (int)  1 = grayscale images, i have no idea if the code works on colored images
+Python 2.7 or Python 3.3+
 
-`totalSensorBandwidth`: (int)  depth x channels x (sensorBandwidth^2) the dimension of the input space
+Tensorflow
 
-`nGlimpses`: (int) number of glimpses allowed 
+NumPy
 
-`loc_sd`: (int) the std for the noise, imposed on the glimpse locations
+Matplotlib
 
-### network parameters 
-`hg_size` (int)
 
-`hl_size` (int)
+## References: 
 
-`g_size` (int)
+[1] https://papers.nips.cc/paper/5542-recurrent-models-of-visual-attention.pdf
 
-`cell_size` (int)
+[2] https://github.com/seann999/tensorflow_mnist_ram
 
-`cell_out_size` (int)
-
-### training parameters
-`start_step`: (int) index for the starting epoch
-
-`max_iters`: (int) max number of epochs allowed
-
-### other parameters 
-`SMALL_NUM`: (int) just a very small number, used to avoid the [underflow](https://en.wikipedia.org/wiki/Arithmetic_underflow) issue when take log 
