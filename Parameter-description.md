@@ -44,7 +44,7 @@ with the reconstruction loss. Also, good reconstruction might require deconvolut
 `batch_size`:(int) just the batch size...
 
 
-# model parameters
+### model parameters
 `depth`: (int) number of "zooms" or granularities
 
 `sensorBandwidth`: (int) the side length for the smallest zoom (finest granularity)
@@ -60,15 +60,15 @@ with the reconstruction loss. Also, good reconstruction might require deconvolut
 `loc_sd`: (int) the std for the noise, imposed on the glimpse locations
 
 ### network parameters 
-`hg_size` (int)
+`hg_size`: (int) the size for the glimpse network 
 
-`hl_size` (int)
+`hl_size`: (int) the size of the location network 
 
-`g_size` (int)
+`g_size`: (int) the size for the glimpse feature 
 
-`cell_size` (int)
+`cell_size`: (int) the size of the core network (the recurrent part)
 
-`cell_out_size` (int)
+`cell_out_size`: (int) = `cell_size` 
 
 ### training parameters
 `start_step`: (int) index for the starting epoch
